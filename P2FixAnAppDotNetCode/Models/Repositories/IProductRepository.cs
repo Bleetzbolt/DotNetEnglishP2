@@ -1,8 +1,11 @@
-﻿namespace P2FixAnAppDotNetCode.Models.Repositories
+﻿using System.Collections.Generic;
+using System.Linq;
+
+namespace P2FixAnAppDotNetCode.Models.Repositories
 {
     public interface IProductRepository
     {
-        Product[] GetAllProducts();
+        List<Product> GetAllProducts(); // Array replaced by List
 
         void UpdateProductStocks(int productId, int quantityToRemove);
     }
