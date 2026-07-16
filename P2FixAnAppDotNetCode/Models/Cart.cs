@@ -12,8 +12,8 @@ namespace P2FixAnAppDotNetCode.Models
         /// Read-only property for display only
         /// </summary>
         public IEnumerable<CartLine> Lines => GetCartLineList();
-        
-        
+
+
         /// <summary>
         /// Cart List in progress
         /// </summary>
@@ -31,23 +31,24 @@ namespace P2FixAnAppDotNetCode.Models
         /// <summary>
         /// Adds a product in the cart or increment its quantity in the cart if already added
         /// </summary>//
-        public void  AddItem(Product product, int quantity)
+        public void AddItem(Product product, int quantity)
         {
             // TODO implement the method <-- Done
 
-            if (GetCartLineList().Find(L => L.Product.Id == product.Id)==null)
-                {
+            //if (GetCartLineList().Find(L => L.Product.Id == product.Id)==null)
+            if (FindProductInCartLines(product.Id) == null)
+            {
 
-                CartLine CartlineEC = new CartLine() { Product=product,Quantity=quantity,OrderLineId=GetCartLineList().Count};
+                CartLine CartlineEC = new CartLine() { Product = product, Quantity = quantity, OrderLineId = GetCartLineList().Count };
                 GetCartLineList().Add(CartlineEC);
             }
             else
             {
-                GetCartLineList().Find(L => L.Product.Id == product.Id).Quantity += quantity;
+                GetCartLineList().Find(l => l.Product.Id == product.Id).Quantity += quantity;
             }
 
 
-       
+
         }
 
         /// <summary>
@@ -63,7 +64,7 @@ namespace P2FixAnAppDotNetCode.Models
         {
             // TODO implement the method <-- Done
             return GetCartLineList().Sum(l => l.Quantity * l.Product.Price);
-           
+
             //return 0.0;
         }
 
@@ -72,14 +73,14 @@ namespace P2FixAnAppDotNetCode.Models
         /// </summary>
         public double GetAverageValue()
         {
-            // TODO implement the method
-            if (CartEC.Count > 0)
+            // TODO implement the method  <-- Done
+            if (GetCartLineList().Count > 0)
             {
                 return GetTotalValue() / GetCartLineList().Count;
             }
             else
-            { 
-                return 0.0; 
+            {
+                return 0.0;
             }
         }
 
@@ -88,8 +89,19 @@ namespace P2FixAnAppDotNetCode.Models
         /// </summary>
         public Product FindProductInCartLines(int productId)
         {
-            // TODO implement the method
-            return null;
+            // TODO implement the method <-- Done
+
+
+            if (GetCartLineList().Find(l => l.Product.Id == productId) == null)
+            {
+                return null;
+            }
+            else
+            {
+                return GetCartLineList().Find(l => l.Product.Id == productId).Product;
+            }
+
+
         }
 
         /// <summary>
