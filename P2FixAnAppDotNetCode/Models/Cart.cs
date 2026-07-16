@@ -9,9 +9,15 @@ namespace P2FixAnAppDotNetCode.Models
     public class Cart : ICart
     {
         /// <summary>
-        /// Read-only property for dispaly only
+        /// Read-only property for display only
         /// </summary>
         public IEnumerable<CartLine> Lines => GetCartLineList();
+        
+        
+        /// <summary>
+        /// Cart List in progress
+        /// </summary>
+        private List<CartLine> CartEC = new List<CartLine>();
 
         /// <summary>
         /// Return the actual cartline list
@@ -19,15 +25,29 @@ namespace P2FixAnAppDotNetCode.Models
         /// <returns></returns>
         private List<CartLine> GetCartLineList()
         {
-            return new List<CartLine>();
+            return CartEC;
         }
 
         /// <summary>
         /// Adds a product in the cart or increment its quantity in the cart if already added
         /// </summary>//
-        public void AddItem(Product product, int quantity)
+        public void  AddItem(Product product, int quantity)
         {
-            // TODO implement the method
+            // TODO implement the method <-- Done
+
+            if (GetCartLineList().Find(L => L.Product.Id == product.Id)==null)
+                {
+
+                CartLine CartlineEC = new CartLine() { Product=product,Quantity=quantity,OrderLineId=GetCartLineList().Count};
+                GetCartLineList().Add(CartlineEC);
+            }
+            else
+            {
+                GetCartLineList().Find(L => L.Product.Id == product.Id).Quantity += quantity;
+            }
+
+
+       
         }
 
         /// <summary>
