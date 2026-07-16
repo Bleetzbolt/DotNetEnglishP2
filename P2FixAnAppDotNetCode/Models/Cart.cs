@@ -15,7 +15,7 @@ namespace P2FixAnAppDotNetCode.Models
 
 
         /// <summary>
-        /// Cart List in progress
+        /// Cartline List in progress
         /// </summary>
         private List<CartLine> CartEC = new List<CartLine>();
 
