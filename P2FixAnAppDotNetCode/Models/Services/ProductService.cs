@@ -24,7 +24,7 @@ namespace P2FixAnAppDotNetCode.Models.Services
         public List<Product> GetAllProducts()  // Array replaced by List
         {
             // TODO change the return type from array to List<T> and propagate the change
-            // thoughout the application
+            // thoughout the application <--Done
             return _productRepository.GetAllProducts();
         }
 
