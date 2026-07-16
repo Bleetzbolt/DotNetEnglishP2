@@ -34,10 +34,8 @@ namespace P2FixAnAppDotNetCode.Models.Services
         public Product GetProductById(int id)
         {
             // TODO implement the method    <-- done
-            List <Product> productEC = GetAllProducts();
-            
-
-            foreach (Product p in productEC)
+            return GetAllProducts().FirstOrDefault(p => p.Id == id);
+            /* foreach (Product p in productEC)
             {
                 if (p.Id==id)
                 {
@@ -45,7 +43,7 @@ namespace P2FixAnAppDotNetCode.Models.Services
                 }
                 
             }
-            return null;
+            return null;*/
             
         }
 
