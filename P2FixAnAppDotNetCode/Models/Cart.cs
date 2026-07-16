@@ -61,8 +61,10 @@ namespace P2FixAnAppDotNetCode.Models
         /// </summary>
         public double GetTotalValue()
         {
-            // TODO implement the method
-            return 0.0;
+            // TODO implement the method <-- Done
+            return GetCartLineList().Sum(l => l.Quantity * l.Product.Price);
+           
+            //return 0.0;
         }
 
         /// <summary>
