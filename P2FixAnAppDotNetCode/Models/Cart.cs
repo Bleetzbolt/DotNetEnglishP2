@@ -73,7 +73,14 @@ namespace P2FixAnAppDotNetCode.Models
         public double GetAverageValue()
         {
             // TODO implement the method
-            return 0.0;
+            if (CartEC.Count > 0)
+            {
+                return GetTotalValue() / GetCartLineList().Count;
+            }
+            else
+            { 
+                return 0.0; 
+            }
         }
 
         /// <summary>
