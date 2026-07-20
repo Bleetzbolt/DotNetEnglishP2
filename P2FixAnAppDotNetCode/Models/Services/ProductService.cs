@@ -1,4 +1,7 @@
-﻿using P2FixAnAppDotNetCode.Models.Repositories;
+﻿using Microsoft.CodeAnalysis;
+using P2FixAnAppDotNetCode.Models.Repositories;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace P2FixAnAppDotNetCode.Models.Services
 {
@@ -19,10 +22,10 @@ namespace P2FixAnAppDotNetCode.Models.Services
         /// <summary>
         /// Get all product from the inventory
         /// </summary>
-        public Product[] GetAllProducts()
+        public List<Product> GetAllProducts()  // Array replaced by List
         {
             // TODO change the return type from array to List<T> and propagate the change
-            // thoughout the application
+            // thoughout the application <--Done
             return _productRepository.GetAllProducts();
         }
 
@@ -31,8 +34,9 @@ namespace P2FixAnAppDotNetCode.Models.Services
         /// </summary>
         public Product GetProductById(int id)
         {
-            // TODO implement the method
-            return null;
+            // TODO implement the method    <-- done
+            return GetAllProducts().FirstOrDefault(p => p.Id == id);
+            
         }
 
         /// <summary>
@@ -40,8 +44,14 @@ namespace P2FixAnAppDotNetCode.Models.Services
         /// </summary>
         public void UpdateProductQuantities(Cart cart)
         {
-            // TODO implement the method
+            // TODO implement the method <-- done
             // update product inventory by using _productRepository.UpdateProductStocks() method.
+            
+            foreach (CartLine line in cart.GetCartLineList())
+            {
+                _productRepository.UpdateProductStocks(line.Product.Id, line.Quantity);
+            }
         }
     }
+
 }

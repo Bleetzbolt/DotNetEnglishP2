@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using P2FixAnAppDotNetCode.Models;
 using P2FixAnAppDotNetCode.Models.Services;
@@ -28,8 +29,15 @@ namespace P2FixAnAppDotNetCode.Controllers
 
             if (product != null)
             {
-                _cart.AddItem(product, 1);
+                int stock = _productService.GetAllProducts().Find(p => p.Id == id).Stock;
+                int qt = _cart.GetLineQuantity(product);
+
+                if (stock >= qt)
+                {
+                    _cart.AddItem(product, 1);
+                }
                 return RedirectToAction("Index");
+
             }
             else
             {

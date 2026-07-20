@@ -1,8 +1,11 @@
-﻿namespace P2FixAnAppDotNetCode.Models.Services
+﻿using System.Collections.Generic;
+using System.Linq;
+
+namespace P2FixAnAppDotNetCode.Models.Services
 {
     public interface IProductService
     {
-        Product[] GetAllProducts();
+        List<Product> GetAllProducts();   // Array replaced by List
         Product GetProductById(int id);
         void UpdateProductQuantities(Cart cart);
     }

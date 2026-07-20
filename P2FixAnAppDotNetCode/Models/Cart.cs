@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
+
 namespace P2FixAnAppDotNetCode.Models
 {
     /// <summary>
@@ -9,17 +10,23 @@ namespace P2FixAnAppDotNetCode.Models
     public class Cart : ICart
     {
         /// <summary>
-        /// Read-only property for dispaly only
+        /// Read-only property for display only
         /// </summary>
         public IEnumerable<CartLine> Lines => GetCartLineList();
+
+
+        /// <summary>
+        /// Cartline List in progress
+        /// </summary>
+        private List<CartLine> LCartEC = new List<CartLine>();
 
         /// <summary>
         /// Return the actual cartline list
         /// </summary>
         /// <returns></returns>
-        private List<CartLine> GetCartLineList()
+        public List<CartLine> GetCartLineList()
         {
-            return new List<CartLine>();
+            return LCartEC;
         }
 
         /// <summary>
@@ -27,7 +34,19 @@ namespace P2FixAnAppDotNetCode.Models
         /// </summary>//
         public void AddItem(Product product, int quantity)
         {
-            // TODO implement the method
+            // TODO implement the method <-- Done
+
+            //if (GetCartLineList().Find(L => L.Product.Id == product.Id)==null)
+            if (FindProductInCartLines(product.Id) == null)
+            {
+                CartLine CartlineEC = new CartLine() { Product = product, Quantity = quantity, OrderLineId = GetCartLineList().Count };
+                GetCartLineList().Add(CartlineEC);
+            }
+            else
+            {
+                GetCartLineList().Find(l => l.Product.Id == product.Id).Quantity += quantity;
+            }
+
         }
 
         /// <summary>
@@ -41,8 +60,10 @@ namespace P2FixAnAppDotNetCode.Models
         /// </summary>
         public double GetTotalValue()
         {
-            // TODO implement the method
-            return 0.0;
+            // TODO implement the method <-- Done
+            return GetCartLineList().Sum(l => l.Quantity * l.Product.Price);
+
+            //return 0.0;
         }
 
         /// <summary>
@@ -50,8 +71,25 @@ namespace P2FixAnAppDotNetCode.Models
         /// </summary>
         public double GetAverageValue()
         {
-            // TODO implement the method
-            return 0.0;
+            // TODO implement the method  <-- Done
+            if (GetCartLineList().Count > 0)
+            {
+                return GetTotalValue() / GetCartLineList().Count;
+            }
+            else
+            {
+                return 0.0;
+            }
+        }
+
+        public int GetLineQuantity(Product product)
+        {
+            int qt = 0;
+            if (GetCartLineList().Find(l => l.Product.Id == product.Id) != null)
+            {
+                qt = GetCartLineList().Find(l => l.Product.Id == product.Id).Quantity;
+            }
+            return qt + 1;
         }
 
         /// <summary>
@@ -59,8 +97,19 @@ namespace P2FixAnAppDotNetCode.Models
         /// </summary>
         public Product FindProductInCartLines(int productId)
         {
-            // TODO implement the method
-            return null;
+            // TODO implement the method <-- Done
+
+
+            if (GetCartLineList().Find(l => l.Product.Id == productId) == null)
+            {
+                return null;
+            }
+            else
+            {
+                return GetCartLineList().Find(l => l.Product.Id == productId).Product;
+            }
+
+
         }
 
         /// <summary>
