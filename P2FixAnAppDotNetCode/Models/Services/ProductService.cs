@@ -1,4 +1,5 @@
-﻿using P2FixAnAppDotNetCode.Models.Repositories;
+﻿using Microsoft.CodeAnalysis;
+using P2FixAnAppDotNetCode.Models.Repositories;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -35,15 +36,6 @@ namespace P2FixAnAppDotNetCode.Models.Services
         {
             // TODO implement the method    <-- done
             return GetAllProducts().FirstOrDefault(p => p.Id == id);
-            /* foreach (Product p in productEC)
-            {
-                if (p.Id==id)
-                {
-                    return p;
-                }
-                
-            }
-            return null;*/
             
         }
 
@@ -54,6 +46,12 @@ namespace P2FixAnAppDotNetCode.Models.Services
         {
             // TODO implement the method
             // update product inventory by using _productRepository.UpdateProductStocks() method.
+            
+            foreach (CartLine line in cart.GetCartLineList())
+            {
+                _productRepository.UpdateProductStocks(line.Product.Id, line.Quantity);
+            }
         }
     }
+
 }
