@@ -44,7 +44,7 @@ namespace P2FixAnAppDotNetCode.Models.Services
         /// </summary>
         public void UpdateProductQuantities(Cart cart)
         {
-            // TODO implement the method
+            // TODO implement the method <-- done
             // update product inventory by using _productRepository.UpdateProductStocks() method.
             
             foreach (CartLine line in cart.GetCartLineList())

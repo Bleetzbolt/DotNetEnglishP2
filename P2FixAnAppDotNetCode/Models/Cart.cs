@@ -35,22 +35,17 @@ namespace P2FixAnAppDotNetCode.Models
         public void AddItem(Product product, int quantity)
         {
             // TODO implement the method <-- Done
-            
+
             //if (GetCartLineList().Find(L => L.Product.Id == product.Id)==null)
             if (FindProductInCartLines(product.Id) == null)
             {
-
                 CartLine CartlineEC = new CartLine() { Product = product, Quantity = quantity, OrderLineId = GetCartLineList().Count };
                 GetCartLineList().Add(CartlineEC);
             }
             else
             {
-                              
                 GetCartLineList().Find(l => l.Product.Id == product.Id).Quantity += quantity;
-                
             }
-
-
 
         }
 
@@ -94,7 +89,7 @@ namespace P2FixAnAppDotNetCode.Models
             {
                 qt = GetCartLineList().Find(l => l.Product.Id == product.Id).Quantity;
             }
-            return qt+1;
+            return qt + 1;
         }
 
         /// <summary>

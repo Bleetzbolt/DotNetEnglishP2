@@ -29,20 +29,15 @@ namespace P2FixAnAppDotNetCode.Controllers
 
             if (product != null)
             {
-                
-                
                 int stock = _productService.GetAllProducts().Find(p => p.Id == id).Stock;
                 int qt = _cart.GetLineQuantity(product);
-                
-              
 
                 if (stock >= qt)
                 {
-
                     _cart.AddItem(product, 1);
                 }
-                    return RedirectToAction("Index");
-                
+                return RedirectToAction("Index");
+
             }
             else
             {
