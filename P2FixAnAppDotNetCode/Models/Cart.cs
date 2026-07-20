@@ -35,8 +35,7 @@ namespace P2FixAnAppDotNetCode.Models
         public void AddItem(Product product, int quantity)
         {
             // TODO implement the method <-- Done
-
-            //if (GetCartLineList().Find(L => L.Product.Id == product.Id)==null)
+                        
             if (FindProductInCartLines(product.Id) == null)
             {
                 CartLine CartlineEC = new CartLine() { Product = product, Quantity = quantity, OrderLineId = GetCartLineList().Count };
@@ -63,7 +62,7 @@ namespace P2FixAnAppDotNetCode.Models
             // TODO implement the method <-- Done
             return GetCartLineList().Sum(l => l.Quantity * l.Product.Price);
 
-            //return 0.0;
+            
         }
 
         /// <summary>
@@ -74,7 +73,7 @@ namespace P2FixAnAppDotNetCode.Models
             // TODO implement the method  <-- Done
             if (GetCartLineList().Count > 0)
             {
-                return GetTotalValue() / GetCartLineList().Count;
+                return GetTotalValue() / (double)GetCartLineList().Sum(p=>p.Quantity);
             }
             else
             {
