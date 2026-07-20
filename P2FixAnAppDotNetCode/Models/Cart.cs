@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
+
 namespace P2FixAnAppDotNetCode.Models
 {
     /// <summary>
@@ -17,15 +18,15 @@ namespace P2FixAnAppDotNetCode.Models
         /// <summary>
         /// Cartline List in progress
         /// </summary>
-        private List<CartLine> CartEC = new List<CartLine>();
+        private List<CartLine> LCartEC = new List<CartLine>();
 
         /// <summary>
         /// Return the actual cartline list
         /// </summary>
         /// <returns></returns>
-        private List<CartLine> GetCartLineList()
+        public List<CartLine> GetCartLineList()
         {
-            return CartEC;
+            return LCartEC;
         }
 
         /// <summary>
@@ -34,7 +35,7 @@ namespace P2FixAnAppDotNetCode.Models
         public void AddItem(Product product, int quantity)
         {
             // TODO implement the method <-- Done
-
+            
             //if (GetCartLineList().Find(L => L.Product.Id == product.Id)==null)
             if (FindProductInCartLines(product.Id) == null)
             {
@@ -44,7 +45,9 @@ namespace P2FixAnAppDotNetCode.Models
             }
             else
             {
+                              
                 GetCartLineList().Find(l => l.Product.Id == product.Id).Quantity += quantity;
+                
             }
 
 
@@ -82,6 +85,16 @@ namespace P2FixAnAppDotNetCode.Models
             {
                 return 0.0;
             }
+        }
+
+        public int GetLineQuantity(Product product)
+        {
+            int qt = 0;
+            if (GetCartLineList().Find(l => l.Product.Id == product.Id) != null)
+            {
+                qt = GetCartLineList().Find(l => l.Product.Id == product.Id).Quantity;
+            }
+            return qt+1;
         }
 
         /// <summary>
