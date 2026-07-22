@@ -14,7 +14,7 @@ Lambazon est une application web de commerce en ligne permettant aux utilisateur
 - ASP.NET Core MVC
 
 ## Prérequis:
-.NET 8 SDK
+.NET 10 SDK
 - Visual Studio 2022
 - Git
 
