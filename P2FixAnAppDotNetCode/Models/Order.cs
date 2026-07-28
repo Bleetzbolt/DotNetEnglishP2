@@ -13,6 +13,8 @@ namespace P2FixAnAppDotNetCode.Models
         public ICollection<CartLine> Lines { get; set; }
 
         [Required(ErrorMessage = "ErrorMissingName")]
+        [RegularExpression(@"^[a-zA-ZÀ-ÿ' -]+$", ErrorMessage = "ErrorOnlyLetter")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "ErrorSize")]
         public string Name { get; set; }
 
         [Required(ErrorMessage = "ErrorMissingAddress")]
@@ -22,6 +24,7 @@ namespace P2FixAnAppDotNetCode.Models
         public string City { get; set; }
 
         [Required(ErrorMessage = "ErrorMissingZip")]
+        [RegularExpression(@"^[0-9]{5}$", ErrorMessage = "ErrorIncorrectZip")] //Expedition en France uniquement :)
         public string Zip { get; set; }
 
         [Required(ErrorMessage = "ErrorMissingCountry")]

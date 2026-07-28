@@ -18,7 +18,7 @@ namespace P2FixAnAppDotNetCode.Models
         /// <summary>
         /// Cartline List in progress
         /// </summary>
-        private List<CartLine> LCartEC = new List<CartLine>();
+        private List<CartLine> _CartLines = new List<CartLine>();
 
         /// <summary>
         /// Return the actual cartline list
@@ -26,7 +26,7 @@ namespace P2FixAnAppDotNetCode.Models
         /// <returns></returns>
         public List<CartLine> GetCartLineList()
         {
-            return LCartEC;
+            return _CartLines;
         }
 
         /// <summary>
@@ -36,15 +36,13 @@ namespace P2FixAnAppDotNetCode.Models
         {
             // TODO implement the method <-- Done
 
-            //if (GetCartLineList().Find(L => L.Product.Id == product.Id)==null)
             if (FindProductInCartLines(product.Id) == null)
             {
-                CartLine CartlineEC = new CartLine() { Product = product, Quantity = quantity, OrderLineId = GetCartLineList().Count };
-                GetCartLineList().Add(CartlineEC);
+               _CartLines.Add(new CartLine { Product = product, Quantity = quantity, OrderLineId = _CartLines.Count });
             }
             else
             {
-                GetCartLineList().Find(l => l.Product.Id == product.Id).Quantity += quantity;
+                _CartLines.Find(l => l.Product.Id == product.Id).Quantity += quantity;
             }
 
         }
@@ -53,7 +51,7 @@ namespace P2FixAnAppDotNetCode.Models
         /// Removes a product form the cart
         /// </summary>
         public void RemoveLine(Product product) =>
-            GetCartLineList().RemoveAll(l => l.Product.Id == product.Id);
+           _CartLines.RemoveAll(l => l.Product.Id == product.Id);
 
         /// <summary>
         /// Get total value of a cart
@@ -61,9 +59,9 @@ namespace P2FixAnAppDotNetCode.Models
         public double GetTotalValue()
         {
             // TODO implement the method <-- Done
-            return GetCartLineList().Sum(l => l.Quantity * l.Product.Price);
+            return _CartLines.Sum(l => l.Quantity * l.Product.Price);
 
-            //return 0.0;
+            
         }
 
         /// <summary>
@@ -74,20 +72,26 @@ namespace P2FixAnAppDotNetCode.Models
             // TODO implement the method  <-- Done
             if (GetCartLineList().Count > 0)
             {
-                return GetTotalValue() / GetCartLineList().Count;
+                return GetTotalValue() / (double)_CartLines.Sum(p=>p.Quantity);
             }
             else
             {
                 return 0.0;
             }
         }
-
+        
+        /// <summary>
+        /// Get the quantity (+1 for the add in progress) of a product in the cart 
+        /// return 1 if the product isn't appear in the cart line yet
+        /// </summary>
+        /// <param name="product"></param>
+        /// <returns></returns>
         public int GetLineQuantity(Product product)
         {
             int qt = 0;
-            if (GetCartLineList().Find(l => l.Product.Id == product.Id) != null)
+            if (_CartLines.Find(l => l.Product.Id == product.Id) != null)
             {
-                qt = GetCartLineList().Find(l => l.Product.Id == product.Id).Quantity;
+                qt = _CartLines.Find(l => l.Product.Id == product.Id).Quantity;
             }
             return qt + 1;
         }
@@ -100,13 +104,13 @@ namespace P2FixAnAppDotNetCode.Models
             // TODO implement the method <-- Done
 
 
-            if (GetCartLineList().Find(l => l.Product.Id == productId) == null)
+            if (_CartLines.Find(l => l.Product.Id == productId) == null)
             {
                 return null;
             }
             else
             {
-                return GetCartLineList().Find(l => l.Product.Id == productId).Product;
+                return _CartLines.Find(l => l.Product.Id == productId).Product;
             }
 
 
@@ -125,7 +129,7 @@ namespace P2FixAnAppDotNetCode.Models
         /// </summary>
         public void Clear()
         {
-            List<CartLine> cartLines = GetCartLineList();
+            List<CartLine> cartLines = _CartLines;
             cartLines.Clear();
         }
     }
